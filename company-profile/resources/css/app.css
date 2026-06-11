@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+}
+
+/* Global responsive safety */
+img, video, iframe {
+    max-width: 100%;
+    height: auto;
+}
+
+* {
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Loading screen transition */
+#loading-screen {
+    transition: opacity 0.5s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0a1628;
+}
+::-webkit-scrollbar-thumb {
+    background: #1e3a5f;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #2563eb;
+}
+
+/* Pagination styling for admin */
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: center;
+}
+.pagination > * {
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.7rem;
+    color: #94a3b8;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.2s ease;
+}
+.pagination > *:hover {
+    background: rgba(255,255,255,0.1);
+    color: #e2e8f0;
+}
+.pagination .active > span {
+    background: linear-gradient(135deg, #06b6d4, #2563eb);
+    color: white;
+    border-color: transparent;
+}
+@media (min-width: 640px) {
+    .pagination {
+        justify-content: flex-start;
+    }
+    .pagination > * {
+        padding: 6px 12px;
+        font-size: 0.75rem;
+    }
+}
+
+/* Navbar Logo Styles */
+.navbar-logo {
+    transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+}
+
+.navbar-logo-link:hover .navbar-logo {
+    transform: scale(1.06);
+    filter: drop-shadow(0 4px 12px rgba(6, 182, 212, 0.25)) brightness(1.08);
+}
+
+/* When navbar is scrolled (compact), slightly reduce logo size */
+#navbar.py-2 .navbar-logo {
+    max-height: 44px !important;
+}
